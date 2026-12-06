@@ -1,8 +1,7 @@
 {
   "site": {
     "title": "My apps",
-    "tagline": "Web apps, Android apps and Windows programs I've built.",
-    "github": "https://github.com/YOUR-USERNAME"
+    "tagline": "Web apps and Android apps I've built."
   },
   "apps": [
     {
@@ -20,14 +19,6 @@
       "version": "0.3",
       "download_url": "https://github.com/YOUR-USERNAME/YOUR-REPO/releases",
       "updated": "2026-11-20"
-    },
-    {
-      "name": "Sample Windows app",
-      "description": "Windows programs work the same way: one zip, one download button.",
-      "platform": "windows",
-      "version": "2.1",
-      "download_url": "https://github.com/YOUR-USERNAME/YOUR-REPO/releases",
-      "updated": "2026-10-05"
     }
   ]
 }

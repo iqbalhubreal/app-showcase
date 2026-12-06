@@ -16,8 +16,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#eef1f5;--surface:#fff;--ink:#14233a;--muted:#5b6b82;--line:#d5dce6;--web:#2f54eb;--android:#0e8f7e;--windows:#b7600a;--focus:#2f54eb}
-@media (prefers-color-scheme:dark){:root{--bg:#0f1724;--surface:#17212f;--ink:#e8edf5;--muted:#94a3b8;--line:#28364a;--web:#6f8cff;--android:#3cc7b3;--windows:#f0a04b;--focus:#6f8cff}}
+:root{--bg:#eef1f5;--surface:#fff;--ink:#14233a;--muted:#5b6b82;--line:#d5dce6;--web:#2f54eb;--android:#0e8f7e;--focus:#2f54eb}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1724;--surface:#17212f;--ink:#e8edf5;--muted:#94a3b8;--line:#28364a;--web:#6f8cff;--android:#3cc7b3;--focus:#6f8cff}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 "IBM Plex Sans",system-ui,sans-serif}
 .wrap{max-width:860px;margin:0 auto;padding:56px 20px 80px}
@@ -30,7 +30,7 @@ h1{font:800 clamp(2.4rem,7vw,4rem)/1 "Bricolage Grotesque",sans-serif;letter-spa
 .bar button.install{background:var(--web);color:#fff;border-color:var(--web)}
 ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
 li{display:grid;grid-template-columns:84px 1fr auto;gap:18px;align-items:center;background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:6px;padding:16px}
-li[data-p=web]{--c:var(--web)}li[data-p=android]{--c:var(--android)}li[data-p=windows]{--c:var(--windows)}
+li[data-p=web]{--c:var(--web)}li[data-p=android]{--c:var(--android)}
 .thumb{width:84px;height:84px;border-radius:6px;background:var(--bg);object-fit:cover;display:grid;place-items:center;font:800 1.8rem "Bricolage Grotesque",sans-serif;color:var(--c)}
 h2{font:600 1.25rem/1.2 "Bricolage Grotesque",sans-serif;margin:0 0 4px}
 .meta{font-size:.85rem;color:var(--c);font-weight:500;margin-bottom:6px}
@@ -52,7 +52,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--focus);outline-offs
 </main>
 <script>
 (function(){
-  var LABELS={web:"Web app",android:"Android",windows:"Windows"};
+  var LABELS={web:"Web app",android:"Android"};
   var apps=[],filter="all",installPrompt=null;
   var list=document.getElementById("list"),bar=document.getElementById("bar");
 
@@ -74,8 +74,8 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--focus);outline-offs
       b.onclick=function(){filter=k;renderBar(site);renderList();};
       bar.appendChild(b);
     });
-    var right=el("div","bar-right");
     if(installPrompt){
+      var right=el("div","bar-right");
       var ib=el("button","install","Install app");
       ib.onclick=function(){
         var p=installPrompt;installPrompt=null;
@@ -83,10 +83,8 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--focus);outline-offs
         p.userChoice.finally(function(){renderBar(site);});
       };
       right.appendChild(ib);
+      bar.appendChild(right);
     }
-    var g=safeLink(site&&site.github);
-    if(g){var a=el("a",null,"GitHub profile");a.href=g;right.appendChild(a);}
-    if(right.children.length)bar.appendChild(right);
   }
 
   function renderList(){

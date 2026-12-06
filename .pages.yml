@@ -15,7 +15,6 @@ content:
         fields:
           - { name: title, label: Site title, type: string }
           - { name: tagline, label: Tagline, type: string }
-          - { name: github, label: GitHub profile link, type: string }
       - name: apps
         label: Apps
         type: object
@@ -31,7 +30,6 @@ content:
               values:
                 - { value: web, label: Web app }
                 - { value: android, label: Android }
-                - { value: windows, label: Windows }
           - { name: version, label: Version, type: string }
           - { name: url, label: Live link (web apps), type: string }
           - name: download
