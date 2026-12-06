@@ -1,0 +1,44 @@
+media:
+  input: media
+  output: /media
+
+content:
+  - name: showcase
+    label: My apps
+    type: file
+    path: data/apps.json
+    format: json
+    fields:
+      - name: site
+        label: Site details
+        type: object
+        fields:
+          - { name: title, label: Site title, type: string }
+          - { name: tagline, label: Tagline, type: string }
+          - { name: github, label: GitHub profile link, type: string }
+      - name: apps
+        label: Apps
+        type: object
+        list: true
+        fields:
+          - { name: name, label: App name, type: string, required: true }
+          - { name: description, label: Description, type: text }
+          - name: platform
+            label: Platform
+            type: select
+            required: true
+            options:
+              values:
+                - { value: web, label: Web app }
+                - { value: android, label: Android }
+                - { value: windows, label: Windows }
+          - { name: version, label: Version, type: string }
+          - { name: url, label: Live link (web apps), type: string }
+          - name: download
+            label: Download file (zip, apk, exe)
+            type: file
+            options:
+              extensions: [zip, apk, exe, msi]
+          - { name: download_url, label: Or external download link, type: string }
+          - { name: image, label: Screenshot or icon, type: image }
+          - { name: updated, label: Last updated, type: date }

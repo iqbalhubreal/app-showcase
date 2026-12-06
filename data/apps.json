@@ -1,0 +1,33 @@
+{
+  "site": {
+    "title": "My apps",
+    "tagline": "Web apps, Android apps and Windows programs I've built.",
+    "github": "https://github.com/YOUR-USERNAME"
+  },
+  "apps": [
+    {
+      "name": "Sample web app",
+      "description": "Replace this with a short description of what your web app does.",
+      "platform": "web",
+      "version": "1.0",
+      "url": "https://example.com",
+      "updated": "2026-12-01"
+    },
+    {
+      "name": "Sample Android app",
+      "description": "Upload your zip or APK in Pages CMS, or paste a GitHub Releases link.",
+      "platform": "android",
+      "version": "0.3",
+      "download_url": "https://github.com/YOUR-USERNAME/YOUR-REPO/releases",
+      "updated": "2026-11-20"
+    },
+    {
+      "name": "Sample Windows app",
+      "description": "Windows programs work the same way: one zip, one download button.",
+      "platform": "windows",
+      "version": "2.1",
+      "download_url": "https://github.com/YOUR-USERNAME/YOUR-REPO/releases",
+      "updated": "2026-10-05"
+    }
+  ]
+}
